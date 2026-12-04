@@ -59,4 +59,88 @@
     </div>
   </div>
 </div>
-  
+  <!-- ===== CATALOGO (RF-02, RF-03) ===== -->
+    <section class="menu" id="menu">
+      <h2>ELIGE TU ANTOJITO</h2>
+      <div class="tabs" id="tabs" role="tablist"></div>
+      <div id="catalog" aria-live="polite"></div>
+    </section>
+
+    <!-- ===== NOSOTROS ===== -->
+    <section class="about" id="nosotros">
+      <div>
+        <h2>NOSOTROS</h2>
+        <p>Somos un emprendimiento de comida rapida urbana en Ocaña, Norte de Santander. Dorilocos, hamburguesas artesanales, perros gratinados, granizados y mucho crunch para compartir.</p>
+      </div>
+      <ul class="info">
+        <li><b>Horario:</b> Lunes a jueves 03:00 pm a 09:00 pm / viernes 03:00pm a 10:00pm</li>
+        <li><b>Ubicacion:</b> Ocaña, Norte de Santander, calle 10 30-11</li>
+        <li><b>Pedidos:</b> por WhatsApp, desde esta pagina</li>
+      </ul>
+    </section>
+
+    <section class="cta">
+      <small>EL ANTOJO ES AQUI</small>
+      <h2>BUENOS SNACKS.<br>MEJORES MOMENTOS.</h2>
+      <p>Nos mueve el crunch, las salsas y las ganas de compartir. Tu eliges el antojo, nosotros te lo llevamos.</p>
+      <a href="#carrito" class="btn btn-light">Armar mi pedido →</a>
+    </section>
+  </div>
+ <!-- ===== VISTA CARRITO (RF-04) ===== -->
+  <div id="view-cart" class="view" hidden>
+    <section class="page-head">
+      <a href="#menu" class="back" data-home>← Seguir comprando</a>
+      <small>TU PEDIDO</small>
+      <h1>BUEN CRUNCH<br>EN CAMINO.</h1>
+      <p><b id="cartItemsTxt">0</b> productos en tu carrito</p>
+    </section>
+    <section class="panel">
+      <div id="cartList"></div>
+      <div class="totals" id="cartTotals"></div>
+      <a href="#pedido" class="btn btn-red btn-block" id="goCheckout">Continuar compra →</a>
+      <p class="note">Revisa tus productos antes de continuar. Domicilio de ejemplo; puedes elegir recoger.</p>
+    </section>
+  </div>
+   <!-- ===== VISTA FORMULARIO (RF-05, RF-06, RF-07) ===== -->
+  <div id="view-checkout" class="view" hidden>
+    <section class="page-head">
+      <a href="#carrito" class="back">← Volver al carrito</a>
+      <small>01 CARRITO &nbsp;/&nbsp; 02 TUS DATOS</small>
+      <h1>EL ÚLTIMO CRUNCH.</h1>
+      <p>Completa tu pedido. El antojo ya casi es tuyo.</p>
+    </section>
+    <form class="panel form" id="orderForm" novalidate>
+      <h3>DATOS DE ENTREGA</h3>
+
+      <label for="nombre">Nombre completo *</label>
+      <input id="nombre" name="nombre" type="text" placeholder="Ej. Laura Gómez" autocomplete="name">
+      <span class="err" data-err="nombre"></span>
+
+      <label for="telefono">Teléfono *</label>
+      <input id="telefono" name="telefono" type="tel" placeholder="Ej. 300 123 4567" autocomplete="tel" inputmode="tel">
+      <span class="err" data-err="telefono"></span>
+
+      <label for="direccion">Dirección de entrega *</label>
+      <input id="direccion" name="direccion" type="text" placeholder="Calle, número, barrio y detalles" autocomplete="street-address">
+      <span class="err" data-err="direccion"></span>
+
+      <fieldset>
+        <legend>Método de entrega</legend>
+        <label class="opt"><input type="radio" name="entrega" value="Domicilio" checked><span>Domicilio</span></label>
+        <label class="opt"><input type="radio" name="entrega" value="Recoger"><span>Recoger</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Método de pago</legend>
+        <label class="opt"><input type="radio" name="pago" value="Efectivo" checked><span>Efectivo</span></label>
+        <label class="opt"><input type="radio" name="pago" value="Transferencia"><span>Transferencia</span></label>
+      </fieldset>
+
+      <label for="comentario">Comentario</label>
+      <input id="comentario" name="comentario" type="text" placeholder="Ej: Sabor de papas...">
+
+      <div class="totals" id="checkoutTotals"></div>
+      <button type="submit" class="btn btn-red btn-block">Enviar pedido por WhatsApp →</button>
+    </form>
+  </div>
+</main> 
