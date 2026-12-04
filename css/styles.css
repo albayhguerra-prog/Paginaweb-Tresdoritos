@@ -131,8 +131,10 @@ legend{font-size:.75rem;font-weight:600;padding:0;margin-bottom:.4rem;float:left
 .footer{background:var(--black);color:var(--cream);padding:2.5rem max(1.25rem,calc((100% - var(--max))/2))}
 .footer strong{font:800 1.8rem var(--title)}
 .footer p{color:var(--orange);font-weight:700;font-size:.85rem;margin:.6rem 0 1.2rem}
-.footer ul{list-style:none;margin:0;padding:0;display:flex;gap:1.5rem;font-size:.8rem}
-.footer a:hover{color:var(--orange)}
+.social{list-style:none;margin:0;padding:0;display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.8rem}
+.social a{display:inline-flex;align-items:center;gap:.5rem;transition:color .15s}
+.social a:hover{color:var(--orange)}
+.social svg{flex-shrink:0}
 .toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,150%);background:var(--black);color:#fff;padding:.8rem 1.2rem;
   border-radius:4px;font-size:.8rem;transition:transform .25s;z-index:99;border-left:4px solid var(--orange)}
 .toast.show{transform:translate(-50%,0)}
