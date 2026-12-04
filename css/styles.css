@@ -1,4 +1,4 @@
-/* .......VARIABLES (paleta de la marca)......*/
+/* ===== VARIABLES (paleta de la marca) ===== */
 :root{
   --black:#121110; --red:#EE2523; --orange:#FF9640; --cream:#F5EEE2; --beige:#E8DED0;
   --title:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
@@ -14,7 +14,7 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 [hidden]{display:none!important}
 :focus-visible{outline:3px solid var(--orange);outline-offset:2px}
 
-/*....BOTONES....*/
+/* ===== BOTONES ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;font:600 .8rem var(--body);
   padding:.75rem 1.1rem;border:0;border-radius:3px;cursor:pointer;transition:transform .15s,filter .15s}
 .btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
@@ -22,7 +22,7 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .btn-light{background:#fff;color:var(--black)}
 .btn-block{width:100%;padding:1rem;font-size:.85rem}
 
-/* ....NAV.... */
+/* ===== NAV ===== */
 .nav{position:sticky;top:0;z-index:50;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;
   padding:0 max(1.25rem,calc((100% - var(--max))/2));background:var(--black);color:var(--cream)}
 .brand{display:flex;flex-direction:column;line-height:1}
@@ -32,7 +32,7 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .nav-links a:not(.btn){opacity:.75}.nav-links a:not(.btn):hover{opacity:1}
 .badge{background:#fff;color:var(--red);border-radius:99px;min-width:1.2rem;padding:0 .35rem;font-size:.7rem;text-align:center}
 
-/* ..... HERO .....*/
+/* ===== HERO ===== */
 .hero{background:var(--black);color:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
   padding:4rem max(1.25rem,calc((100% - var(--max))/2))}
 .kicker{color:var(--orange);font-size:.65rem;font-weight:600;letter-spacing:.05em;margin:0 0 1rem}
@@ -41,11 +41,8 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .hero-btns{display:flex;gap:.75rem;margin-top:1.75rem;flex-wrap:wrap}
 .hero-img{position:relative}
 .hero-img img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%}
-.stamp{position:absolute;top:-14px;right:-8px;background:var(--red);color:#fff;border-radius:99px;
-  font:800 1.3rem var(--title);padding:.3rem 1rem;text-align:center;line-height:1}
-.stamp small{display:block;font:600 .45rem var(--body);letter-spacing:.1em}
 
-/*..... CINTILLO (marquesina continua, sin huecos) .....*/
+/* ===== CINTILLO (marquesina continua, sin huecos) ===== */
 .ribbon{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:.9rem 0}
 .ribbon-track{display:flex;width:max-content;animation:slide 30s linear infinite}
 .ribbon-group{display:flex;align-items:center;gap:1.5rem;padding-right:1.5rem;flex-shrink:0;min-width:100vw;
@@ -53,7 +50,7 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .ribbon i{font-style:normal}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* ..... MENÚ ..... */
+/* ===== MENÚ ===== */
 .menu,.about{padding:4rem max(1.25rem,calc((100% - var(--max))/2))}
 .menu h2,.about h2{font-size:clamp(2.2rem,5vw,3.2rem)}
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.25rem 0 1.75rem}
@@ -70,7 +67,7 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .add{background:var(--black);color:#fff;border:0;font:600 .7rem var(--body);padding:.55rem .8rem;border-radius:3px;cursor:pointer}
 .add:hover{background:var(--red)}
 
-/* .....Bebidas en lista..... */
+/* Bebidas en lista */
 .group{margin-bottom:1.75rem}
 .group h3{font-size:1.4rem;margin-bottom:.5rem}
 .list{background:#fff;border-radius:4px}
@@ -79,7 +76,7 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .row b{font:800 1.05rem var(--title);flex:1}
 .row em{display:block;font:400 .65rem var(--body);color:#6b665f;font-style:normal}
 
-/*......NOSOTROS / CTA ..... */
+/* ===== NOSOTROS / CTA ===== */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:3rem;border-top:1px solid var(--beige)}
 .about p{margin:1rem 0 0;max-width:46ch}
 .info{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;font-size:.85rem;align-content:center}
@@ -88,7 +85,7 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .cta h2{font-size:clamp(2.2rem,5vw,3.4rem);margin:.6rem 0 1rem}
 .cta p{max-width:44ch;font-size:.8rem;margin:0 0 1.5rem}
 
-/*...... VISTAS CARRITO / PEDIDO ..... */
+/* ===== VISTAS CARRITO / PEDIDO ===== */
 .page-head{background:var(--black);color:var(--cream);padding:2rem max(1.25rem,calc((100% - 640px)/2)) 2.5rem}
 .back{font-size:.75rem;font-weight:600;display:inline-block;margin-bottom:1.25rem}
 .page-head small{display:block;color:var(--orange);font-size:.65rem;font-weight:600;letter-spacing:.05em;margin-bottom:.6rem}
@@ -111,14 +108,14 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .note{font-size:.7rem;color:#6b665f;margin-top:1rem}
 .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
 
-/* .....Formulario .....*/
+/* Formulario */
 .form h3{color:var(--red);font:700 .7rem var(--body);letter-spacing:.04em;margin-bottom:1rem}
 .form label:not(.opt){display:block;font-size:.75rem;font-weight:600;margin:1rem 0 .4rem}
 .form input[type=text],.form input[type=tel]{width:100%;padding:.85rem 1rem;border:1px solid #d9d0c2;background:#fff;border-radius:4px;font:400 .85rem var(--body)}
 .form input.invalid{border-color:var(--red);background:#fff4f3}
 .err{display:block;color:var(--red);font-size:.7rem;margin-top:.3rem}
 fieldset{border:0;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
-legend{font-size:.75rem;font-weight:600;padding:0;margin-bottom:.4rem;float:left;width:100%}
+legend{font-size:.75rem;font-weight:600;padding:0;margin-bottom:.4rem}
 .opt{position:relative;cursor:pointer}
 .opt input{position:absolute;opacity:0}
 .opt span{display:flex;align-items:center;justify-content:center;gap:.5rem;background:#fff;border:1px solid transparent;border-radius:4px;padding:.9rem;font-size:.85rem;font-weight:600}
@@ -127,19 +124,17 @@ legend{font-size:.75rem;font-weight:600;padding:0;margin-bottom:.4rem;float:left
 .opt input:checked+span::before{background:var(--black)}
 .opt input:focus-visible+span{outline:3px solid var(--orange)}
 
-/* ..... FOOTER / TOAST ..... */
+/* ===== FOOTER / TOAST ===== */
 .footer{background:var(--black);color:var(--cream);padding:2.5rem max(1.25rem,calc((100% - var(--max))/2))}
 .footer strong{font:800 1.8rem var(--title)}
 .footer p{color:var(--orange);font-weight:700;font-size:.85rem;margin:.6rem 0 1.2rem}
-.social{list-style:none;margin:0;padding:0;display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.8rem}
-.social a{display:inline-flex;align-items:center;gap:.5rem;transition:color .15s}
-.social a:hover{color:var(--orange)}
-.social svg{flex-shrink:0}
+.footer ul{list-style:none;margin:0;padding:0;display:flex;gap:1.5rem;font-size:.8rem}
+.footer a:hover{color:var(--orange)}
 .toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,150%);background:var(--black);color:#fff;padding:.8rem 1.2rem;
   border-radius:4px;font-size:.8rem;transition:transform .25s;z-index:99;border-left:4px solid var(--orange)}
 .toast.show{transform:translate(-50%,0)}
 
-/* .....RESPONSIVE (RNF-01)..... */
+/* ===== RESPONSIVE (RNF-01) ===== */
 @media (max-width:760px){
   .hero,.about{grid-template-columns:1fr;gap:2rem}
   .hero{padding-top:2.5rem;padding-bottom:2.5rem}
