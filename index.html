@@ -101,4 +101,46 @@
       <p class="note">Revisa tus productos antes de continuar. Domicilio de ejemplo; puedes elegir recoger.</p>
     </section>
   </div>
-  
+   <!-- ===== VISTA FORMULARIO (RF-05, RF-06, RF-07) ===== -->
+  <div id="view-checkout" class="view" hidden>
+    <section class="page-head">
+      <a href="#carrito" class="back">← Volver al carrito</a>
+      <small>01 CARRITO &nbsp;/&nbsp; 02 TUS DATOS</small>
+      <h1>EL ÚLTIMO CRUNCH.</h1>
+      <p>Completa tu pedido. El antojo ya casi es tuyo.</p>
+    </section>
+    <form class="panel form" id="orderForm" novalidate>
+      <h3>DATOS DE ENTREGA</h3>
+
+      <label for="nombre">Nombre completo *</label>
+      <input id="nombre" name="nombre" type="text" placeholder="Ej. Laura Gómez" autocomplete="name">
+      <span class="err" data-err="nombre"></span>
+
+      <label for="telefono">Teléfono *</label>
+      <input id="telefono" name="telefono" type="tel" placeholder="Ej. 300 123 4567" autocomplete="tel" inputmode="tel">
+      <span class="err" data-err="telefono"></span>
+
+      <label for="direccion">Dirección de entrega *</label>
+      <input id="direccion" name="direccion" type="text" placeholder="Calle, número, barrio y detalles" autocomplete="street-address">
+      <span class="err" data-err="direccion"></span>
+
+      <fieldset>
+        <legend>Método de entrega</legend>
+        <label class="opt"><input type="radio" name="entrega" value="Domicilio" checked><span>Domicilio</span></label>
+        <label class="opt"><input type="radio" name="entrega" value="Recoger"><span>Recoger</span></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Método de pago</legend>
+        <label class="opt"><input type="radio" name="pago" value="Efectivo" checked><span>Efectivo</span></label>
+        <label class="opt"><input type="radio" name="pago" value="Transferencia"><span>Transferencia</span></label>
+      </fieldset>
+
+      <label for="comentario">Comentario</label>
+      <input id="comentario" name="comentario" type="text" placeholder="Ej: Sabor de papas...">
+
+      <div class="totals" id="checkoutTotals"></div>
+      <button type="submit" class="btn btn-red btn-block">Enviar pedido por WhatsApp →</button>
+    </form>
+  </div>
+</main> 
