@@ -116,7 +116,7 @@ function renderCart() {
   } else {
     list.innerHTML = ids.map(id => {
       const p = CATALOG[id];
-      const img = p.img ? `<img src="${imgSrc(p.img)}" alt="${p.name}">` : `<img src="${IMG}${encodeURI("foto principal.png")}" alt="">`;
+   const img = p.img ? `<img src="${imgSrc(p.img)}" alt="${p.name}">` : ""; // las bebidas no llevan foto
       return `<div class="item">${img}<div><h3>${p.name}</h3><div class="p">${money(p.price)}</div>
         <div class="qty"><button data-dec="${id}" aria-label="Quitar uno">−</button><span>${cart[id]}</span><button data-inc="${id}" aria-label="Agregar uno">+</button></div>
         <button class="del" data-del="${id}">Eliminar</button></div></div>`;
