@@ -2,9 +2,8 @@
    TRES DORITOS · Lógica de menú, carrito, validación y WhatsApp
    ============================================================ */
 
-/* ---------- CONFIGURACIÓN (cámbiala por los datos reales) ---------- */
-const WHATSAPP_NUMBER = "573160654268"; // 57 + número, sin espacios ni "+"
-const DELIVERY_FEE = 5000;              // costo del domicilio
+const WHATSAPP_NUMBER = "573160654268"; 
+const DELIVERY_FEE = 5000;              
 const IMG = "assets/img/";
 
 /* ---------- DATOS DEL MENÚ ---------- */
@@ -69,7 +68,7 @@ const cartCount = () => Object.values(cart).reduce((a, b) => a + b, 0);
 const subtotal = () => Object.entries(cart).reduce((t, [id, q]) => t + CATALOG[id].price * q, 0);
 const deliveryCost = () => (cartCount() && delivery === "Domicilio" ? DELIVERY_FEE : 0);
 
-/* ---------- CATÁLOGO (RF-02, RF-03) ---------- */
+/* ---------- CATÁLOGO ---------- */
 let activeTab = "favoritos";
 
 function renderTabs() {
@@ -98,7 +97,7 @@ function renderCatalog() {
   }
 }
 
-/* ---------- CARRITO (RF-04) ---------- */
+/* ---------- CARRITO ---------- */
 function totalsHTML() {
   const sub = subtotal(), dom = deliveryCost();
   return `<div><span>Subtotal</span><span>${money(sub)}</span></div>
@@ -134,3 +133,93 @@ function change(id, d) {
   if (cart[id] <= 0) delete cart[id];
   renderCart();
 }
+
+let toastTimer;
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-add],[data-inc],[data-dec],[data-del],[data-tab]");
+  if (!t) return;
+  if (t.dataset.tab) { activeTab = t.dataset.tab; renderTabs(); renderCatalog(); return; }
+  if (t.dataset.add) { change(t.dataset.add, 1); toast(CATALOG[t.dataset.add].name + " agregado al pedido"); }
+  if (t.dataset.inc) change(t.dataset.inc, 1);
+  if (t.dataset.dec) change(t.dataset.dec, -1);
+  if (t.dataset.del) change(t.dataset.del, -cart[t.dataset.del]);
+});
+
+/* ---------- VISTAS Y NAVEGACIÓN (RF-01) ---------- */
+function route() {
+  const h = location.hash || "#inicio";
+  const view = h === "#carrito" ? "cart" : h === "#pedido" ? "checkout" : "home";
+  if (view === "checkout" && !cartCount()) { location.hash = "#carrito"; return; }
+  $$(".view").forEach(v => v.hidden = v.id !== "view-" + view);
+  if (view === "home") {
+    const target = $(h);
+    requestAnimationFrame(() => target ? target.scrollIntoView() : window.scrollTo(0, 0));
+  } else window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+$$("[data-home]").forEach(a => a.addEventListener("click", () => { if (location.hash === a.getAttribute("href")) route(); }));
+
+/* ---------- FORMULARIO Y WHATSAPP (RF-05, RF-06, RF-07) ---------- */
+const form = $("#orderForm");
+
+$$('input[name="entrega"]').forEach(r => r.addEventListener("change", () => { delivery = r.value; renderCart(); }));
+
+const RULES = {
+  nombre: v => v.trim().length >= 3 && /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ' .-]+$/.test(v.trim()) || "Escribe tu nombre completo (solo letras).",
+  telefono: v => /^3\d{9}$/.test(v.replace(/[\s()-]/g, "").replace(/^\+?57/, "")) || "Ingresa un celular colombiano de 10 dígitos (ej. 300 123 4567).",
+  direccion: v => v.trim().length >= 6 || "Escribe tu dirección con barrio y detalles.",
+};
+
+function validate() {
+  let first = null;
+  Object.keys(RULES).forEach(name => {
+    const input = form.elements[name];
+    const res = RULES[name](input.value);
+    const ok = res === true;
+    input.classList.toggle("invalid", !ok);
+    $(`[data-err="${name}"]`).textContent = ok ? "" : res;
+    if (!ok && !first) first = input;
+  });
+  if (first) first.focus();
+  return !first;
+}
+Object.keys(RULES).forEach(n => form.elements[n].addEventListener("input", e => {
+  e.target.classList.remove("invalid"); $(`[data-err="${n}"]`).textContent = "";
+}));
+
+function buildMessage() {
+  const f = form.elements;
+  const lines = ["🔥 *NUEVO PEDIDO · TRES DORITOS* 🔥", "", "*Productos:*"];
+  Object.entries(cart).forEach(([id, q]) => {
+    const p = CATALOG[id];
+    lines.push(`• ${q} x ${p.name} — ${money(p.price * q)}`);
+  });
+  lines.push("", `Subtotal: ${money(subtotal())}`, `Domicilio: ${money(deliveryCost())}`, `*TOTAL: ${money(subtotal() + deliveryCost())}*`, "",
+    "*Datos del cliente:*",
+    `Nombre: ${f.nombre.value.trim()}`,
+    `Teléfono: ${f.telefono.value.trim()}`,
+    `Dirección: ${f.direccion.value.trim()}`,
+    `Entrega: ${f.entrega.value}`,
+    `Pago: ${f.pago.value}`);
+  if (f.comentario.value.trim()) lines.push(`Comentario: ${f.comentario.value.trim()}`);
+  return lines.join("\n");
+}
+
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  if (!cartCount()) { toast("Tu carrito está vacío"); location.hash = "#carrito"; return; }
+  if (!validate()) { toast("Revisa los campos marcados en rojo"); return; }
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(buildMessage())}`;
+  window.open(url, "_blank", "noopener");
+});
+
+/* ---------- INICIO ---------- */
+$("#waLink").href = `https://wa.me/${WHATSAPP_NUMBER}`;
+renderTabs(); renderCatalog(); renderCart(); route();
