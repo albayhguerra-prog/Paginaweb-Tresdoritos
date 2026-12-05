@@ -40,12 +40,12 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .hero h1 span{color:var(--orange);font-style:italic}
 .hero-btns{display:flex;gap:.75rem;margin-top:1.75rem;flex-wrap:wrap}
 .hero-img{position:relative}
-.hero-img .photo{overflow:hidden;border-radius:6px;aspect-ratio:5/4}
-.hero-img .photo img{width:100%;height:100%;object-fit:cover;object-position:center 85%}
+.hero-img .photo{overflow:visible;aspect-ratio:auto;border-radius:0}
+.hero-img .photo img{width:100%;height:auto;max-height:460px;object-fit:contain;
+  filter:drop-shadow(0 18px 30px rgba(0,0,0,.55))}   /* sombra para que no flote */
 
-.stamp{position:absolute;top:18%;right:7%;background:var(--red);color:#fff;border-radius:99px;
-  font:800 1.3rem var(--title);padding:.3rem 1rem;text-align:center;line-height:1}
-.stamp small{display:block;font:600 .45rem var(--body);letter-spacing:.1em}       
+.stamp{position:absolute;top:6%;right:4%;background:var(--red);color:#fff;border-radius:99px;
+  font:800 1.3rem var(--title);padding:.3rem 1rem;text-align:center;line-height:1}     
 
 /* ===== CINTILLO (marquesina continua, sin huecos) ===== */
 .ribbon{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:.9rem 0}
