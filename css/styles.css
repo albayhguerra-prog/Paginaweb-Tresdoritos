@@ -1,6 +1,6 @@
 /* ===== VARIABLES (paleta de la marca) ===== */
 :root{
-  --black:#121110; --red:#EE2523; --orange:#FF9640; --cream:#F5EEE2; --beige:#E8DED0;
+--black:#151310; --red:#ED2626; --orange:#FF953E; --cream:#F4EEE3; --beige:#E8DED0;
   --title:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --max:1120px; --nav-h:64px;
