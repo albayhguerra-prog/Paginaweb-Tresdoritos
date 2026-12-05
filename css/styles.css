@@ -39,8 +39,11 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .hero h1{font-size:clamp(3.5rem,8vw,6rem)}
 .hero h1 span{color:var(--orange);font-style:italic}
 .hero-btns{display:flex;gap:.75rem;margin-top:1.75rem;flex-wrap:wrap}
-.hero-img{position:relative}
-.hero-img img{border-radius:6px;aspect-ratio:4/3;object-fit:cover;width:100%}
+.hero-img .photo{overflow:hidden;border-radius:6px;aspect-ratio:5/4}
+.hero-img .photo img{width:100%;height:100%;object-fit:cover;
+  object-position:center bottom;      
+  transform:scale(1.6);              
+  transform-origin:75% 100%}         
 
 /* ===== CINTILLO (marquesina continua, sin huecos) ===== */
 .ribbon{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:.9rem 0}
