@@ -39,11 +39,13 @@ h1,h2,h3{font-family:var(--title);font-weight:800;text-transform:uppercase;line-
 .hero h1{font-size:clamp(3.5rem,8vw,6rem)}
 .hero h1 span{color:var(--orange);font-style:italic}
 .hero-btns{display:flex;gap:.75rem;margin-top:1.75rem;flex-wrap:wrap}
+.hero-img{position:relative}
 .hero-img .photo{overflow:hidden;border-radius:6px;aspect-ratio:5/4}
-.hero-img .photo img{width:100%;height:100%;object-fit:cover;
-  object-position:center bottom;      
-  transform:scale(1.6);              
-  transform-origin:75% 100%}         
+.hero-img .photo img{width:100%;height:100%;object-fit:cover;object-position:center 85%}
+
+.stamp{position:absolute;top:18%;right:7%;background:var(--red);color:#fff;border-radius:99px;
+  font:800 1.3rem var(--title);padding:.3rem 1rem;text-align:center;line-height:1}
+.stamp small{display:block;font:600 .45rem var(--body);letter-spacing:.1em}       
 
 /* ===== CINTILLO (marquesina continua, sin huecos) ===== */
 .ribbon{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding:.9rem 0}
@@ -131,8 +133,10 @@ legend{font-size:.75rem;font-weight:600;padding:0;margin-bottom:.4rem}
 .footer{background:var(--black);color:var(--cream);padding:2.5rem max(1.25rem,calc((100% - var(--max))/2))}
 .footer strong{font:800 1.8rem var(--title)}
 .footer p{color:var(--orange);font-weight:700;font-size:.85rem;margin:.6rem 0 1.2rem}
-.footer ul{list-style:none;margin:0;padding:0;display:flex;gap:1.5rem;font-size:.8rem}
-.footer a:hover{color:var(--orange)}
+.social{list-style:none;margin:0;padding:0;display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.8rem}
+.social a{display:inline-flex;align-items:center;gap:.5rem;transition:color .15s}
+.social a:hover{color:var(--orange)}
+.social svg{flex-shrink:0}
 .toast{position:fixed;left:50%;bottom:1.5rem;transform:translate(-50%,150%);background:var(--black);color:#fff;padding:.8rem 1.2rem;
   border-radius:4px;font-size:.8rem;transition:transform .25s;z-index:99;border-left:4px solid var(--orange)}
 .toast.show{transform:translate(-50%,0)}
