@@ -65,3 +65,6 @@ Jóvenes, estudiantes universitarios, adolescentes y adultos jóvenes (entre 15 
 1. Navegador moderno: Chrome, Edge o Firefox.
 2. Internet: las fuentes vienen de Google Fonts. Sin conexión la página funciona, pero con otra tipografía.
 3. WhatsApp: para probar el envío del pedido, se abre WhatsApp Web o la app. Si no tiene sesión iniciada, pedirá escanear el código QR.
+
+### Enlace al sitio publicado
+[Ver Landing Page de Tres Doritos en vivo](https://albayhguerra-prog.github.io/Paginaweb-Tresdoritos/)
